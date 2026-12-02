@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{#
+  Every page extends this one. The block tags below are holes that child
+  templates fill in, so the header and styling are written once.
+
+  This is a Jinja comment. Use these, not HTML comments, for notes about
+  template syntax: an HTML comment is still parsed by Jinja, so writing a
+  tag inside one makes Jinja try to run it.
+#}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CASEFILE 360{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('cases.dashboard') }}">CASEFILE<span>360</span></a>
+    <nav>
+      <a href="{{ url_for('cases.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('cases.list_cases') }}">Cases</a>
+    </nav>
+    <span class="env">Synthetic data only</span>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    NexaCore Technologies is a fictional organization. All evidence is synthetic.
+  </footer>
+</body>
+</html>

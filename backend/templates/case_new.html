@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}New case &middot; CASEFILE 360{% endblock %}
+
+{% block content %}
+<h1>New case</h1>
+
+{# error is passed in by the route when validation fails #}
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+<!--
+  method="post" sends the form to the same URL as a POST request, which is
+  what the route's "if request.method == 'POST'" branch handles.
+  The name attribute on each input is the key in request.form.
+-->
+<form method="post" class="form">
+  <label>
+    Title
+    <input type="text" name="title" required
+           placeholder="NexaCore phishing investigation">
+  </label>
+
+  <label>
+    Severity
+    <select name="severity">
+      <option>Low</option>
+      <option selected>Medium</option>
+      <option>High</option>
+      <option>Critical</option>
+    </select>
+  </label>
+
+  <label>
+    Owner
+    <input type="text" name="owner" placeholder="c.nwosu">
+  </label>
+
+  <label>
+    Summary
+    <textarea name="summary" rows="4"
+              placeholder="What is known so far"></textarea>
+  </label>
+
+  <button type="submit" class="button">Create case</button>
+</form>
+{% endblock %}

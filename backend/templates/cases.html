@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Cases &middot; CASEFILE 360{% endblock %}
+
+{% block content %}
+<div class="row-between">
+  <h1>Cases</h1>
+  <a class="button" href="{{ url_for('cases.new_case') }}">New case</a>
+</div>
+
+{% if cases %}
+  <table>
+    <tr><th>ID</th><th>Title</th><th>Status</th><th>Severity</th><th>Owner</th><th>Opened</th></tr>
+    {% for case in cases %}
+    <tr>
+      <td><a href="{{ url_for('cases.detail', case_id=case.case_id) }}">{{ case.case_id }}</a></td>
+      <td>{{ case.title }}</td>
+      <td><span class="tag">{{ case.status }}</span></td>
+      <td><span class="tag sev-{{ case.severity|lower }}">{{ case.severity }}</span></td>
+      {# the or dash below handles owner being NULL in the database #}
+      <td>{{ case.owner or "&mdash;" | safe }}</td>
+      <td>{{ case.opened_at | wat }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p class="empty">No cases yet.</p>
+{% endif %}
+{% endblock %}

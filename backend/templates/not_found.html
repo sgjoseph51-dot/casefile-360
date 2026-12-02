@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Not found &middot; CASEFILE 360{% endblock %}
+
+{% block content %}
+<h1>Case not found</h1>
+<p>No case with the ID <code>{{ case_id }}</code> exists.</p>
+<p><a href="{{ url_for('cases.list_cases') }}">Back to cases</a></p>
+{% endblock %}

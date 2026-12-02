@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; CASEFILE 360{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats">
+  <div class="stat">
+    <b>{{ counts.total }}</b>
+    <span>Total cases</span>
+  </div>
+  {# counts.by_status is a dict, so .items() gives name/number pairs #}
+  {% for status, total in counts.by_status.items() %}
+  <div class="stat">
+    <b>{{ total }}</b>
+    <span>{{ status }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+<h2>Recent cases</h2>
+{% if cases %}
+  <table>
+    <tr><th>ID</th><th>Title</th><th>Status</th><th>Severity</th><th>Opened</th></tr>
+    {% for case in cases[:5] %}
+    <tr>
+      <td><a href="{{ url_for('cases.detail', case_id=case.case_id) }}">{{ case.case_id }}</a></td>
+      <td>{{ case.title }}</td>
+      <td><span class="tag">{{ case.status }}</span></td>
+      <td><span class="tag sev-{{ case.severity|lower }}">{{ case.severity }}</span></td>
+      {# the wat filter is defined in app.py: stored UTC, displayed WAT #}
+      <td>{{ case.opened_at | wat }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p class="empty">No cases yet. <a href="{{ url_for('cases.new_case') }}">Create one</a>.</p>
+{% endif %}
+{% endblock %}

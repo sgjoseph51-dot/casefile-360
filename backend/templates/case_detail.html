@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ case.case_id }} &middot; CASEFILE 360{% endblock %}
+
+{% block content %}
+<p class="crumb"><a href="{{ url_for('cases.list_cases') }}">Cases</a> / {{ case.case_id }}</p>
+
+<h1>{{ case.title }}</h1>
+
+<div class="meta">
+  <span class="tag">{{ case.status }}</span>
+  <span class="tag sev-{{ case.severity|lower }}">{{ case.severity }}</span>
+  <span>Owner: {{ case.owner or "unassigned" }}</span>
+  <span>Opened: {{ case.opened_at | wat }}</span>
+</div>
+
+<h2>Summary</h2>
+<p>{{ case.summary or "No summary yet." }}</p>
+
+<h2>Evidence</h2>
+<p class="empty">Evidence upload arrives in the next milestone.</p>
+{% endblock %}
