@@ -49,6 +49,12 @@ nav a:hover { color: var(--link); }
 
 main { max-width: 1000px; margin: 0 auto; padding: 28px; }
 
+/* Base link colour. Without this, links outside a table or the nav fall back
+   to the browser default blue, which on this navy ground fails contrast
+   badly and looks like a styling mistake. */
+a { color: var(--link); }
+a:hover { color: #bce6f7; }
+
 h1 { font-size: 24px; margin: 0 0 18px; }
 h2 { font-size: 16px; margin: 28px 0 10px; color: var(--muted); font-weight: 600; }
 
@@ -140,4 +146,46 @@ footer {
   color: #5d6b84;
   font-size: 11px;
   font-style: italic;
+}
+
+/* ---------------------------------------------------------------- evidence */
+
+.lede { color: var(--muted); font-size: 14px; margin: -8px 0 18px; }
+.footnote { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+.break { word-break: break-all; }
+
+/* Label/value pairs. The grid keeps every value on one column edge, which
+   makes a column of facts quicker to scan than a paragraph. */
+.facts {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 18px;
+  margin: 10px 0 18px;
+}
+.facts dt { color: var(--muted); font-size: 12.5px; }
+.facts dd { margin: 0; font-size: 13.5px; }
+
+.notice {
+  background: #14263a;
+  border: 1px solid #2d4668;
+  border-left: 3px solid var(--link);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+
+/* A verdict is read at a glance, so it carries a colour and a word, never
+   colour alone: someone who cannot distinguish red from green still reads
+   "The file is unchanged since upload." */
+.verdict { border-radius: 6px; padding: 12px 15px; font-size: 13px; line-height: 1.7; }
+.verdict-verified { background: #10261a; border: 1px solid #2f6b45; color: #9fe7bb; }
+.verdict-mismatch { background: #2c1316; border: 1px solid #7f3038; color: #ff9fa8; }
+.verdict-missing  { background: #2c2413; border: 1px solid #7a5f28; color: #ffd48a; }
+
+.button.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
 }

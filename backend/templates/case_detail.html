@@ -17,5 +17,9 @@
 <p>{{ case.summary or "No summary yet." }}</p>
 
 <h2>Evidence</h2>
-<p class="empty">Evidence upload arrives in the next milestone.</p>
+<p>
+  <a href="{{ url_for('evidence.list_evidence', case_id=case.case_id) }}">View evidence</a>
+  &middot;
+  <a href="{{ url_for('evidence.upload', case_id=case.case_id) }}">Upload a file</a>
+</p>
 {% endblock %}

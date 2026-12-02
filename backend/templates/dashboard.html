@@ -9,6 +9,10 @@
     <b>{{ counts.total }}</b>
     <span>Total cases</span>
   </div>
+  <div class="stat">
+    <b>{{ counts.evidence }}</b>
+    <span>Evidence files</span>
+  </div>
   {# counts.by_status is a dict, so .items() gives name/number pairs #}
   {% for status, total in counts.by_status.items() %}
   <div class="stat">

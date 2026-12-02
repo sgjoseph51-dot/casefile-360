@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Upload evidence &middot; {{ case.case_id }} &middot; CASEFILE{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ url_for('cases.list_cases') }}">Cases</a> /
+  <a href="{{ url_for('cases.detail', case_id=case.case_id) }}">{{ case.case_id }}</a> /
+  <a href="{{ url_for('evidence.list_evidence', case_id=case.case_id) }}">Evidence</a> /
+  Upload
+</p>
+
+<h1>Upload evidence</h1>
+<p class="lede">The file is hashed with SHA-256 as it is stored. The original is never modified.</p>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+{#
+  enctype="multipart/form-data" is required for file uploads. Without it the
+  browser sends only the filename as text and request.files is empty, which
+  is a confusing failure because the form still appears to submit.
+#}
+<form method="post" enctype="multipart/form-data" class="form">
+  <label>
+    File
+    <input type="file" name="evidence_file" required>
+  </label>
+
+  <label>
+    Source
+    <input type="text" name="source" placeholder="Entra ID sign-in logs, export of 10 Mar 2026">
+  </label>
+
+  <label>
+    Acquired at
+    <input type="text" name="acquired_at" placeholder="2026-03-10T10:30:00Z">
+  </label>
+
+  <label>
+    Uploaded by
+    <input type="text" name="uploaded_by" placeholder="c.nwosu">
+  </label>
+
+  <button type="submit" class="button">Upload and hash</button>
+</form>
+
+<p class="footnote">
+  Evidence from the NexaCore set lives in <code>evidence/</code> at the repo root.
+</p>
+{% endblock %}

@@ -23,6 +23,7 @@ from flask import Flask
 import config
 from models.db import init_database
 from routes.cases import cases_bp
+from routes.evidence import evidence_bp
 
 
 def create_app():
@@ -35,8 +36,9 @@ def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = config.SECRET_KEY
 
-    # Register the cases blueprint. Each new screen adds one more line here.
+    # One line per screen group. Each new milestone adds another.
     app.register_blueprint(cases_bp)
+    app.register_blueprint(evidence_bp)
 
     # A Jinja filter is a function templates can use with a pipe:
     #     {{ case.opened_at | wat }}

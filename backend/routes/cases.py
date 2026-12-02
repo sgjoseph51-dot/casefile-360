@@ -8,7 +8,7 @@ work almost always belongs in a service.
 
 from flask import Blueprint, redirect, render_template, request, url_for
 
-from services import case_service
+from services import case_service, evidence_service
 
 # A Blueprint is Flask's way of grouping related routes in their own file.
 # Without it, every route in the project would have to live in app.py.
@@ -19,7 +19,10 @@ cases_bp = Blueprint("cases", __name__)
 @cases_bp.route("/")
 def dashboard():
     """The home page: counts and a list of cases."""
+    # The route composes the two services rather than having one call the
+    # other: cases and evidence stay independent of each other.
     counts = case_service.dashboard_counts()
+    counts["evidence"] = evidence_service.evidence_counts()["evidence"]
     cases = case_service.list_cases()
     return render_template("dashboard.html", counts=counts, cases=cases)
 

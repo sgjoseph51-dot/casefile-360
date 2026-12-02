@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ evidence.evidence_id }} &middot; CASEFILE{% endblock %}
+
+{% block content %}
+<p class="crumb">
+  <a href="{{ url_for('cases.list_cases') }}">Cases</a> /
+  <a href="{{ url_for('cases.detail', case_id=case.case_id) }}">{{ case.case_id }}</a> /
+  <a href="{{ url_for('evidence.list_evidence', case_id=case.case_id) }}">Evidence</a> /
+  {{ evidence.evidence_id }}
+</p>
+
+{% if duplicate %}
+  <p class="notice">
+    That file is already held as {{ evidence.evidence_id }}. Nothing was stored a second time,
+    because the bytes are identical.
+  </p>
+{% endif %}
+
+<div class="row-between">
+  <h1>{{ evidence.filename }}</h1>
+  <span class="tag">{{ evidence.type_label }}</span>
+</div>
+
+{% if verification %}
+  {# status is one of: verified, mismatch, missing #}
+  <p class="verdict verdict-{{ verification.status }}">
+    <b>{{ verification.message }}</b><br>
+    <span class="mono">recorded {{ verification.recorded }}</span><br>
+    {% if verification.actual %}
+      <span class="mono">on disk&nbsp; {{ verification.actual }}</span><br>
+    {% endif %}
+    checked {{ verification.checked_at | wat }}
+  </p>
+{% endif %}
+
+<h2>Integrity</h2>
+<dl class="facts">
+  <dt>SHA-256</dt>
+  <dd class="mono break">{{ evidence.sha256 }}</dd>
+  <dt>Size</dt>
+  <dd>{{ evidence.size_bytes }} bytes</dd>
+  <dt>Stored at</dt>
+  <dd class="mono">{{ evidence.stored_path }}</dd>
+</dl>
+
+<form method="post" action="{{ url_for('evidence.verify', evidence_id=evidence.evidence_id) }}">
+  <button type="submit" class="button">Re-verify hash</button>
+</form>
+
+<h2>Chain of custody</h2>
+<dl class="facts">
+  <dt>Evidence ID</dt><dd>{{ evidence.evidence_id }}</dd>
+  <dt>Case</dt><dd><a href="{{ url_for('cases.detail', case_id=case.case_id) }}">{{ case.case_id }} &mdash; {{ case.title }}</a></dd>
+  <dt>Source</dt><dd>{{ evidence.source or "not recorded" }}</dd>
+  <dt>Acquired</dt><dd>{{ evidence.acquired_at or "not recorded" }}</dd>
+  <dt>Uploaded</dt><dd>{{ evidence.uploaded_at | wat }}</dd>
+  <dt>Uploaded by</dt><dd>{{ evidence.uploaded_by or "not recorded" }}</dd>
+  <dt>Parse status</dt><dd><span class="tag">{{ evidence.parse_status }}</span></dd>
+</dl>
+
+<h2>Original file</h2>
+<p class="footnote">
+  Downloads rather than opening in the browser. Evidence is hostile by
+  definition, and this case's <code>invoice.html</code> redirects to a
+  credential-harvesting page.
+</p>
+<a class="button secondary" href="{{ url_for('evidence.download', evidence_id=evidence.evidence_id) }}">Download original</a>
+
+<h2>Parsed contents</h2>
+<p class="empty">Parsing arrives in milestone 3. Until then the file is stored and hashed only.</p>
+{% endblock %}
