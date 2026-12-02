@@ -1,5 +1,5 @@
 """
-Settings for CASEFILE 360, all in one place.
+Settings for CASEFILE, all in one place.
 
 Every other file imports paths from here. That way, if a folder ever moves,
 there is exactly one line to change.
@@ -18,7 +18,7 @@ EVIDENCE_DIR = BASE_DIR / "evidence"
 
 # Flask needs this to sign session cookies. A real deployment would read it
 # from an environment variable; this project never leaves your machine.
-SECRET_KEY = "casefile-360-development-only"
+SECRET_KEY = "casefile-development-only"
 
 # Times are stored in UTC and shown in WAT (UTC+1).
 DISPLAY_TIMEZONE_OFFSET_HOURS = 1

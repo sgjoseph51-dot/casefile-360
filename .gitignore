@@ -219,3 +219,9 @@ __marimo__/
 
 # Synthetic evidence logs are project data, not application logs
 !evidence/*.log
+
+# Generated at runtime, rebuilt from database/schema.sql
+casefile.db
+
+# Delivery archives, not source
+*.zip

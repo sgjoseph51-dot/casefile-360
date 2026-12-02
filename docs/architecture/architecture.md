@@ -1,4 +1,4 @@
-# CASEFILE 360: architecture
+# CASEFILE: architecture
 
 How the application is put together, written before the code so that every later decision has somewhere to fit. If you are new to the project, read this first.
 
@@ -28,7 +28,7 @@ Three things follow from it:
 ## 2. Folder structure
 
 ```
-casefile-360/
+casefile/
 ├── backend/
 │   ├── app.py              Creates the Flask application and registers routes
 │   ├── config.py           Paths and settings in one place
@@ -188,4 +188,4 @@ Each step depends on the one before it, so they are built in this order:
 - Whether findings need version history. Assumed no for the MVP.
 
 ---
-All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE portfolio project.

@@ -15,4 +15,4 @@ The Flask application. See [../docs/architecture/architecture.md](../docs/archit
 Uploaded files go to `backend/uploads/`, which Git ignores. The synthetic evidence set lives in `evidence/` at the repo root.
 
 ---
-All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE portfolio project.

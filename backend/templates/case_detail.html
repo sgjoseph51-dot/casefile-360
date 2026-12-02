@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ case.case_id }} &middot; CASEFILE 360{% endblock %}
+{% block title %}{{ case.case_id }} &middot; CASEFILE{% endblock %}
 
 {% block content %}
 <p class="crumb"><a href="{{ url_for('cases.list_cases') }}">Cases</a> / {{ case.case_id }}</p>

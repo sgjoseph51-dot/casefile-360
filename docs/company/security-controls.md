@@ -25,4 +25,4 @@ Each control has a documented state and an actual state. The gap between the two
 A control existing does not mean it worked. Each one is judged against evidence.
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

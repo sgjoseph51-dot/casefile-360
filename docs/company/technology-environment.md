@@ -9,7 +9,7 @@ How NexaCore's systems connect, and the naming rules every log line follows. A w
 3. Staff sign in through Entra ID to reach email, NexaLedger, PeopleHub and file storage. Remote staff connect through the VPN first.
 4. Laptops resolve domain names through the internal DNS resolver, NC-DNS-01.
 5. The EDR agent on each laptop and the sign-in logs from Entra ID feed the SIEM, which raises alerts for the SOC.
-6. CASEFILE 360 sits after all of this: it takes exported evidence from these systems and analyses it.
+6. CASEFILE sits after all of this: it takes exported evidence from these systems and analyses it.
 
 ## Naming and addressing conventions
 
@@ -34,4 +34,4 @@ The public ranges 203.0.113.0/24 and 198.51.100.0/24 are reserved for documentat
 The full list of systems, with owners and criticality, is in [asset-inventory.md](asset-inventory.md).
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

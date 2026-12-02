@@ -50,8 +50,8 @@
     "event_type": "file_create",
     "process": "OUTLOOK.EXE",
     "path": "C:\\Users\\a.okafor\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\7KQ2M1XA\\invoice.html",
-    "sha256": "447623fbf7baa345dfb7e2870faabfb46358ff128ca6d5d5fd7941fd04f3bb19",
-    "size": 496
+    "sha256": "1ec005ffcccc1dfddfbbab17e92f2186d2a33bab49a961434bfe83799e77263e",
+    "size": 492
   },
   {
     "timestamp": "2026-03-10T08:20:41Z",

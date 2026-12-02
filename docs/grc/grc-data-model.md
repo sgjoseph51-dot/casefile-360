@@ -46,4 +46,4 @@ Five risks follow directly from the ground truth. Scores use likelihood x impact
 In this incident the attacker had 39 minutes of mailbox access, from 09:35 to 10:14. That number belongs in the executive report as the measure for R-05.
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

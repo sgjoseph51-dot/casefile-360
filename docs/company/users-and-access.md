@@ -40,4 +40,4 @@ Who can do what, on which system. A dash means no access.
 - **svc-backup signs in every hour without a person.** Its entries are background noise the analyst must learn to ignore.
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

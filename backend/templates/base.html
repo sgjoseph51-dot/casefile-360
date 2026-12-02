@@ -11,12 +11,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}CASEFILE 360{% endblock %}</title>
+  <title>{% block title %}CASEFILE{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {# SVG first for sharpness; the PNG is the fallback for older browsers. #}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="alternate icon" href="{{ url_for('static', filename='img/favicon-32.png') }}">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ url_for('cases.dashboard') }}">CASEFILE<span>360</span></a>
+    {# alt="" because the wordmark beside it already names the app; a screen
+       reader announcing "CASEFILE logo CASEFILE" is noise. #}
+    <a class="brand" href="{{ url_for('cases.dashboard') }}">
+      <img src="{{ url_for('static', filename='img/mark-dark.svg') }}" alt="" width="26" height="26">
+      <span class="brand-name">CASEFILE</span>
+    </a>
     <nav>
       <a href="{{ url_for('cases.dashboard') }}">Dashboard</a>
       <a href="{{ url_for('cases.list_cases') }}">Cases</a>

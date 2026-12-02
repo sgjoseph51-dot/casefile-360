@@ -1,5 +1,5 @@
 """
-generate_evidence.py - builds the synthetic evidence set for CASEFILE 360, case NC-001.
+generate_evidence.py - builds the synthetic evidence set for CASEFILE, case NC-001.
 
 Everything here is fictional. Domains end in .example and public IPs come from
 the documentation ranges 203.0.113.0/24 and 198.51.100.0/24, so no real system
@@ -9,7 +9,11 @@ Run:  python tools/generate_evidence.py   (from the repo root)
 Output: evidence/ at the repo root  (8 evidence files + MANIFEST.csv)
 
 The script is deterministic: the same code always produces the same files and
-the same SHA-256 hashes, because the random generator uses a fixed seed.
+the same SHA-256 hashes, on every operating system. Two things make that true:
+the random generator uses a fixed seed, and every text file is written with
+newline="\n". Without that second part Python on Windows turns each \n into
+\r\n, every line gains a byte, and every hash changes -- which would make the
+manifest useless the moment the set was rebuilt on another machine.
 """
 
 import csv
@@ -70,7 +74,7 @@ INVOICE_HTML = f"""<!DOCTYPE html>
 <body style="font-family:Arial">
 <p>Your secure invoice is loading. If it does not open,
 <a href="{PHISH_URL}">sign in to view the document</a>.</p>
-<!-- SYNTHETIC TRAINING ARTIFACT - CASEFILE 360 - the target domain does not exist -->
+<!-- SYNTHETIC TRAINING ARTIFACT - CASEFILE - the target domain does not exist -->
 </body></html>
 """
 
@@ -107,7 +111,7 @@ msg.set_content(
 msg.add_attachment(INVOICE_HTML.encode(), maintype="text", subtype="html",
                    filename="invoice.html")
 (OUT / "phishing-email.eml").write_bytes(msg.as_bytes())
-(OUT / "invoice.html").write_text(INVOICE_HTML, encoding="utf-8")
+(OUT / "invoice.html").write_text(INVOICE_HTML, encoding="utf-8", newline="\n")
 
 # ------------------------------------------------------- 2. authentication.log
 auth = []
@@ -146,7 +150,7 @@ sign_in("10:22:51", VICTIM, "Exchange Online", "success", LAGOS_IP, "Lagos, NG",
         detail="First sign-in after password reset")
 
 auth.sort(key=lambda e: e["timestamp"])
-with open(OUT / "authentication.log", "w", encoding="utf-8") as f:
+with open(OUT / "authentication.log", "w", encoding="utf-8", newline="\n") as f:
     for entry in auth:                                   # JSON Lines: one event per line
         f.write(json.dumps(entry) + "\n")
 
@@ -163,7 +167,7 @@ for t in ("08:02:09", "08:31:44", "09:02:17", "09:44:50", "10:23:02"):
 dns.append(("09:21:05", VICTIM_IP, PHISH_HOST, PHISH_IP))
 dns.append(("09:21:57", VICTIM_IP, PHISH_HOST, PHISH_IP))
 dns.sort()
-with open(OUT / "dns.log", "w", encoding="utf-8") as f:
+with open(OUT / "dns.log", "w", encoding="utf-8", newline="\n") as f:
     for t, client, query, answer in dns:
         f.write(f"{utc(t)} client={client} query={query} type=A answer={answer} rcode=NOERROR\n")
 
@@ -214,7 +218,8 @@ endpoint_events = [
     endpoint("09:46:20", "file_access", "EXCEL.EXE", path=r"\\NC-FS-01\Finance\Payables\March-2026.xlsx"),
     endpoint("10:22:40", "process_start", "msedge.exe", parent="explorer.exe", pid=8120),
 ]
-(OUT / "endpoint-events.json").write_text(json.dumps(endpoint_events, indent=2), encoding="utf-8")
+(OUT / "endpoint-events.json").write_text(
+    json.dumps(endpoint_events, indent=2), encoding="utf-8", newline="\n")
 
 # --------------------------------------------------------- 6. mailbox-audit.json
 
@@ -243,7 +248,8 @@ mailbox_events = [
             subject="Updated bank details for Brightline Logistics - INV-2026-0312"),
     mailbox("10:21:15", "Remove-InboxRule", LAGOS_IP, EDGE_UA, rule_name="RSS Subscriptions", performed_by="i.musa"),
 ]
-(OUT / "mailbox-audit.json").write_text(json.dumps(mailbox_events, indent=2), encoding="utf-8")
+(OUT / "mailbox-audit.json").write_text(
+    json.dumps(mailbox_events, indent=2), encoding="utf-8", newline="\n")
 
 # ------------------------------------------------------- 7. security-alerts.json
 alerts = [
@@ -261,7 +267,8 @@ alerts = [
     {"alert_id": "AL-20260310-0016", "timestamp": utc("10:00:09"), "source": "SIEM", "severity": "info",
      "title": "Backup job completed", "user": "svc-backup", "host": "NC-SRV-BKP01", "status": "closed"},
 ]
-(OUT / "security-alerts.json").write_text(json.dumps(alerts, indent=2), encoding="utf-8")
+(OUT / "security-alerts.json").write_text(
+    json.dumps(alerts, indent=2), encoding="utf-8", newline="\n")
 
 # ------------------------------------------------------------ 8. analyst-notes.md
 (OUT / "analyst-notes.md").write_text(
@@ -274,7 +281,7 @@ alerts = [
     "## 10:27 - phone call with Tunde Adeyemi (f.bello)\n"
     "Tunde received a bank-change request from Amara's mailbox at 09:52 and drafted the supplier "
     "change in NexaLedger at about 10:05. It was waiting for a second approver. He has cancelled "
-    "the draft. No payment was released.\n", encoding="utf-8")
+    "the draft. No payment was released.\n", encoding="utf-8", newline="\n")
 
 # ------------------------------------------------------------------- MANIFEST.csv
 DESCRIPTIONS = {

@@ -22,7 +22,7 @@
     "process": "msedge.exe",
     "dest_host": "login.nexacore-portal.example",
     "dest_ip": "198.51.100.77",
-    "file_sha256": "447623fbf7baa345dfb7e2870faabfb46358ff128ca6d5d5fd7941fd04f3bb19",
+    "file_sha256": "1ec005ffcccc1dfddfbbab17e92f2186d2a33bab49a961434bfe83799e77263e",
     "action_taken": "none (alert-only mode)",
     "status": "new"
   },

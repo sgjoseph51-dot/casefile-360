@@ -60,7 +60,7 @@ The attacker had 39 minutes of mailbox access, from 09:35 to 10:14.
 | IP address | 198.51.100.23 (sending mail server) | phishing-email.eml |
 | IP address | 198.51.100.77 (fake sign-in page) | dns.log, endpoint-events.json |
 | IP address | 198.51.100.140 (attacker sign-in) | authentication.log, mailbox-audit.json |
-| File hash (SHA-256) | 447623fbf7baa345dfb7e2870faabfb46358ff128ca6d5d5fd7941fd04f3bb19 (invoice.html) | endpoint-events.json |
+| File hash (SHA-256) | 1ec005ffcccc1dfddfbbab17e92f2186d2a33bab49a961434bfe83799e77263e (invoice.html) | endpoint-events.json |
 | Inbox rule name | RSS Subscriptions | mailbox-audit.json |
 
 The real supplier domain, brightline-logistics.example, also appears in the logs. It is a deliberate trap: a careless extractor will flag it as malicious.
@@ -70,4 +70,4 @@ The real supplier domain, brightline-logistics.example, also appears in the logs
 The files live in `evidence/` and are rebuilt by `python tools/generate_evidence.py`. `evidence/MANIFEST.csv` lists the SHA-256 hash of each one.
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

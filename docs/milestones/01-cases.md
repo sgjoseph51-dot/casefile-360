@@ -1,6 +1,6 @@
 # Milestone 1: the database and the cases screen
 
-The first working slice of CASEFILE 360. By the end you can create a case in a browser, see it in a list, and open it.
+The first working slice of CASEFILE. By the end you can create a case in a browser, see it in a list, and open it.
 
 Seven gaps are marked `TODO` in the code. Twelve tests are already written, and each one turns green as you fill a gap.
 
@@ -90,4 +90,4 @@ git push
 - Why are times stored in UTC and displayed in WAT?
 
 ---
-All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data referenced here are fictional and exist only for the CASEFILE portfolio project.

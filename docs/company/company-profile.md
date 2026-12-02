@@ -1,6 +1,6 @@
 # NexaCore Technologies: company profile and organizational structure
 
-NexaCore Technologies is a fictional Nigerian managed-services and cloud hosting company with about 250 employees. It is the environment that CASEFILE 360 investigates; it is not the application.
+NexaCore Technologies is a fictional Nigerian managed-services and cloud hosting company with about 250 employees. It is the environment that CASEFILE investigates; it is not the application.
 
 ## Company profile
 
@@ -41,4 +41,4 @@ Ten departments add up to 250 staff. Finance is the department the incident touc
 - Finance: Amara Okafor (Accounts Payable Officer) reports to Tunde Adeyemi (Finance Manager), who reports to Ngozi Eze (CFO).
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

@@ -35,4 +35,4 @@ These come from the ground truth in [../incident/ground-truth.md](../incident/gr
 7. When was the account contained, and was any payment released?
 
 ---
-All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE 360 portfolio project.
+All organizations, people, systems and data in this file are fictional and exist only for the CASEFILE portfolio project.

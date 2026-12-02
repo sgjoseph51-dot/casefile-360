@@ -1,4 +1,4 @@
--- CASEFILE 360 database schema
+-- CASEFILE database schema
 -- Create the database with:  sqlite3 casefile.db < database/schema.sql
 --
 -- Ten tables in three groups: investigation, GRC, and the links between them.
